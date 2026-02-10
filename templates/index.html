@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Parking Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+        }
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 10px;
+        }
+        h1 { color: #38bdf8; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #334155;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🚗 AI-Based Parking Management System</h1>
+
+<div class="card">
+    <h2>📊 Current Status</h2>
+    <p>Vehicles: {{ status.vehicle_count }}</p>
+    <p>Free Slots: {{ status.free_slots }}</p>
+    <p>Last Updated: {{ status.last_updated }}</p>
+</div>
+
+<div class="card">
+    <h2>🕒 Recent Logs</h2>
+    <table>
+        <tr>
+            <th>Time</th>
+            <th>Vehicles</th>
+            <th>Free Slots</th>
+        </tr>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log.time }}</td>
+            <td>{{ log.vehicle_count }}</td>
+            <td>{{ log.free_slots }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

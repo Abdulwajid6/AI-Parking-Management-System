@@ -1,0 +1,4 @@
+firebase_key.json
+yolov3.weights
+__pycache__/
+.env
